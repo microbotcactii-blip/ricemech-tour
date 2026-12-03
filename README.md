@@ -1,0 +1,2 @@
+# ricemech-tour
+sem project
