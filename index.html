@@ -117,7 +117,7 @@ const $=id=>document.getElementById(id);
 const stage=$('stage'),shot=$('shot'),img=$('img'),spot=$('spot');
 let i=0,seq=0;
 // preload
-STEPS.forEach(s=>{const p=new Image();p.src='img/'+s.img+'.webp';});
+STEPS.forEach(s=>{const p=new Image();p.src=s.img+'.webp';});
 //STEPS.map((s,k)=>`<button class="dot" role="tab" aria-label="Step ${k+1}: ${s.title}" data-k="${k}"></button>`).join('');
 function fit(){
   const s=STEPS[i];const cs=getComputedStyle(stage);
@@ -145,7 +145,7 @@ function show(n,first){
     const [x,y,w,h]=s.spot;Object.assign(spot.style,{left:`calc(${x}% - 5px)`,top:`calc(${y}% - 5px)`,width:`calc(${w}% + 10px)`,height:`calc(${h}% + 10px)`});
     spot.style.animation='none';void spot.offsetWidth;spot.style.animation='';
     img.alt=s.tag+': '+s.title;};
-  const src='img/'+s.img+'.webp';const token=++seq;
+  const src=s.img+'.webp';const token=++seq;
   const load=()=>{const p=new Image();p.src=src;return (p.decode?p.decode():Promise.resolve()).catch(()=>{});};
   if(first){img.src=src;place();load().then(()=>shot.classList.add('on'));return;}
   shot.classList.remove('on');shot.classList.add('out');
